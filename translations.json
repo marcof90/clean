@@ -1,0 +1,110 @@
+{
+  "es": {
+    "header": {
+      "label": "// Principios de diseño de software",
+      "title": "Clean Architecture",
+      "subtitle": "Haz clic en cada capa para ver su rol y ejemplo en JavaScript"
+    },
+    "ui": {
+      "clickHint": "↑ CLIC EN CADA CAPA ↑",
+      "legendLeft": "DEPENDENCIAS APUNTAN",
+      "legendRight": "HACIA ADENTRO"
+    },
+    "layers": {
+      "entities": {
+        "diagramLabel": "Entities",
+        "diagramItems": null,
+        "modal": {
+          "title": "Entities",
+          "body": "Las Entities representan las reglas de negocio más puras y centrales del sistema. Contienen la lógica crítica que define qué es el negocio y qué invariantes siempre deben cumplirse. No dependen de frameworks, bases de datos ni detalles técnicos externos. Son el núcleo estable de la aplicación."
+        }
+      },
+      "usecases": {
+        "diagramLabel": "Use Cases",
+        "diagramItems": "Reglas de negocio de aplicación",
+        "modal": {
+          "title": "Use Cases",
+          "body": "Los Use Cases contienen las reglas de negocio de aplicación. Orquestan el flujo de acciones del sistema utilizando las Entities y definiendo qué debe ocurrir para cumplir un objetivo específico. Dependen de abstracciones, no de implementaciones concretas."
+        }
+      },
+      "adapters": {
+        "diagramLabel": "Interface Adapters",
+        "diagramItems": "Controllers · Gateways · Presenters",
+        "modal": {
+          "title": "Interface Adapters",
+          "body": "Interface Adapters transforman datos entre el mundo externo y el modelo interno. Aquí viven Controllers, Gateways y Presenters. Su responsabilidad es adaptar formatos (HTTP, JSON, DB, etc.) para que los Use Cases y las Entities permanezcan independientes de detalles técnicos."
+        }
+      },
+      "frameworks": {
+        "diagramLabel": "Frameworks & Drivers",
+        "diagramItems": "Express · React · Mongoose",
+        "modal": {
+          "title": "Frameworks & Drivers",
+          "body": "Frameworks & Drivers contienen herramientas y tecnologías concretas como Express, React o Mongoose. Esta capa maneja detalles externos como servidores web, ORMs y librerías. Puede cambiar sin afectar las capas internas si la arquitectura está bien aplicada."
+        }
+      },
+      "external": {
+        "diagramLabel": "Externos",
+        "diagramItems": "DB · Web · UI · Devices",
+        "modal": {
+          "title": "Externos",
+          "body": "Externos incluye sistemas fuera del control directo de la aplicación como DB, Web, UI o Devices. Son dependencias externas que interactúan con el sistema a través de las capas más externas sin impactar el núcleo del negocio."
+        }
+      }
+    }
+  },
+  "en": {
+    "header": {
+      "label": "// Software design principles",
+      "title": "Clean Architecture",
+      "subtitle": "Click on each layer to explore its role and JavaScript example"
+    },
+    "ui": {
+      "clickHint": "↑ CLICK EACH LAYER ↑",
+      "legendLeft": "DEPENDENCIES POINT",
+      "legendRight": "INWARD"
+    },
+    "layers": {
+      "entities": {
+        "diagramLabel": "Entities",
+        "diagramItems": null,
+        "modal": {
+          "title": "Entities",
+          "body": "Entities represent the most central and pure business rules of the system. They contain the critical logic that defines what the business is and which invariants must always hold. They do not depend on frameworks, databases, or external technical details. They are the stable core of the application."
+        }
+      },
+      "usecases": {
+        "diagramLabel": "Use Cases",
+        "diagramItems": "Application Business Rules",
+        "modal": {
+          "title": "Use Cases",
+          "body": "Use Cases contain application-specific business rules. They orchestrate system actions using Entities and define what must happen to achieve a specific goal. They depend on abstractions, not concrete implementations."
+        }
+      },
+      "adapters": {
+        "diagramLabel": "Interface Adapters",
+        "diagramItems": "Controllers · Gateways · Presenters",
+        "modal": {
+          "title": "Interface Adapters",
+          "body": "Interface Adapters transform data between the external world and the internal model. This is where Controllers, Gateways and Presenters live. Their responsibility is to adapt formats (HTTP, JSON, DB, etc.) so that Use Cases and Entities remain independent from technical details."
+        }
+      },
+      "frameworks": {
+        "diagramLabel": "Frameworks & Drivers",
+        "diagramItems": "Express · React · Mongoose",
+        "modal": {
+          "title": "Frameworks & Drivers",
+          "body": "Frameworks & Drivers contain concrete technologies such as Express, React or Mongoose. This layer handles external details like web servers, ORMs and libraries. It can change without affecting inner layers if the architecture is properly applied."
+        }
+      },
+      "external": {
+        "diagramLabel": "External",
+        "diagramItems": "DB · Web · UI · Devices",
+        "modal": {
+          "title": "External",
+          "body": "External includes systems outside the direct control of the application such as DB, Web, UI or Devices. These are external dependencies that interact with the system through the outer layers without impacting the business core."
+        }
+      }
+    }
+  }
+}

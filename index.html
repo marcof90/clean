@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clean Architecture</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Language switcher -->
+<div class="lang-switcher">
+  <button class="lang-btn active" id="btn-es" onclick="setLang('es')">ES</button>
+  <button class="lang-btn"        id="btn-en" onclick="setLang('en')">EN</button>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="label" id="header-label"></div>
+  <h1               id="header-title"></h1>
+  <p                id="header-subtitle"></p>
+</header>
+
+<!-- Onion diagram -->
+<div class="diagram-wrapper">
+  <div class="onion">
+
+    <div class="layer layer-5" onclick="openModal('external')">
+      <div class="layer-label">
+        <span class="lbl-title" id="lbl-external-title"></span>
+        <span class="lbl-items" id="lbl-external-items"></span>
+      </div>
+    </div>
+
+    <div class="layer layer-4" onclick="openModal('frameworks')">
+      <div class="layer-label">
+        <span class="lbl-title" id="lbl-frameworks-title"></span>
+        <span class="lbl-items" id="lbl-frameworks-items"></span>
+      </div>
+    </div>
+
+    <div class="layer layer-3" onclick="openModal('adapters')">
+      <div class="layer-label">
+        <span class="lbl-title" id="lbl-adapters-title"></span>
+        <span class="lbl-items" id="lbl-adapters-items"></span>
+      </div>
+    </div>
+
+    <div class="layer layer-2" onclick="openModal('usecases')">
+      <div class="layer-label">
+        <span class="lbl-title" id="lbl-usecases-title"></span>
+        <span class="lbl-items" id="lbl-usecases-items"></span>
+      </div>
+    </div>
+
+    <div class="layer layer-1" onclick="openModal('entities')">
+      <div class="layer-label">
+        <span class="lbl-title" id="lbl-entities-title"></span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="click-hint" id="ui-clickHint"></div>
+
+<div class="legend">
+  <span id="ui-legendLeft"></span>
+  <div class="arrow-line"></div>
+  <span id="ui-legendRight"></span>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOnBackdrop(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 id="modal-title"></h2>
+    <div class="modal-content" id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+// i18n — carga translations.json
+// ─────────────────────────────────────────────
+let t = {};
+let currentLang = 'es';
+let currentModal = null;
+
+const LAYER_KEYS = ['entities', 'usecases', 'adapters', 'frameworks', 'external'];
+
+async function loadTranslations() {
+  const res  = await fetch('translations.json');
+  const data = await res.json();
+  return data;
+}
+
+function applyLocale(data, lang) {
+  t = data[lang];
+
+  // Header
+  document.getElementById('header-label').textContent    = t.header.label;
+  document.getElementById('header-title').textContent    = t.header.title;
+  document.getElementById('header-subtitle').textContent = t.header.subtitle;
+
+  // UI strings
+  document.getElementById('ui-clickHint').textContent  = t.ui.clickHint;
+  document.getElementById('ui-legendLeft').textContent  = t.ui.legendLeft;
+  document.getElementById('ui-legendRight').textContent = t.ui.legendRight;
+
+  // Diagram labels
+  for (const key of LAYER_KEYS) {
+    const layer = t.layers[key];
+    document.getElementById(`lbl-${key}-title`).textContent = layer.diagramLabel;
+    const itemsEl = document.getElementById(`lbl-${key}-items`);
+    if (itemsEl) itemsEl.textContent = layer.diagramItems ?? '';
+  }
+
+  // Refresh modal if open
+  if (currentModal) {
+    const layer = t.layers[currentModal];
+    document.getElementById('modal-title').textContent   = layer.modal.title;
+    document.getElementById('modal-content').textContent = layer.modal.body;
+  }
+
+  document.documentElement.lang = lang;
+}
+
+async function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  applyLocale(window._i18n, lang);
+}
+
+// ─────────────────────────────────────────────
+// Modal
+// ─────────────────────────────────────────────
+function openModal(key) {
+  currentModal = key;
+  const layer  = t.layers[key];
+  document.getElementById('modal-title').textContent   = layer.modal.title;
+  document.getElementById('modal-content').textContent = layer.modal.body;
+  document.getElementById('modal-overlay').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('active');
+  currentModal = null;
+}
+
+function closeModalOnBackdrop(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+// ─────────────────────────────────────────────
+// Boot
+// ─────────────────────────────────────────────
+loadTranslations().then(data => {
+  window._i18n = data;
+  applyLocale(data, currentLang);
+});
+</script>
+</body>
+</html>
